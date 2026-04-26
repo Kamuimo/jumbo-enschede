@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Afhaalcentrum Jumbo — Chinees Indisch Surinaams · Enschede</title>
+<meta name="description" content="Afhaalcentrum Jumbo in Enschede — al jaren een vertrouwd adres voor Chinees, Indisch en Surinaams afhaaleten. Maanstraat 157, Winkelcentrum Twekkelerveld." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#b8232a;
+    --red-dark:#8c1a1f;
+    --gold:#d4a24a;
+    --gold-light:#e9c987;
+    --ink:#1a1411;
+    --paper:#fbf6ee;
+    --paper-2:#f3ead9;
+    --line:#e2d5b8;
+    --muted:#6b5e4c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+  }
+  .zh{font-family:'Noto Serif SC',serif}
+
+  /* ========== TOP BAR ========== */
+  .topbar{
+    background:var(--ink);
+    color:#f4e9d4;
+    font-size:.85rem;
+    padding:.55rem 1.25rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:.5rem;
+  }
+  .topbar a{color:var(--gold-light);text-decoration:none}
+  .topbar a:hover{color:#fff}
+  .topbar .open{color:#9bd49b}
+  .topbar .open::before{content:"●";margin-right:.35rem}
+
+  /* ========== NAV ========== */
+  nav{
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    padding:1rem 1.25rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:50;
+    backdrop-filter:blur(8px);
+    background:rgba(251,246,238,.95);
+  }
+  .brand{
+    display:flex;align-items:center;gap:.75rem;
+    text-decoration:none;color:var(--ink);
+  }
+  .brand-mark{
+    width:44px;height:44px;border-radius:50%;
+    background:var(--red);color:var(--gold-light);
+    display:grid;place-items:center;
+    font-family:'Noto Serif SC',serif;font-weight:700;font-size:1.4rem;
+    box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--red);
+  }
+  .brand-text{display:flex;flex-direction:column;line-height:1.1}
+  .brand-text strong{font-size:1.1rem;letter-spacing:.02em}
+  .brand-text span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.18em}
+  .nav-links{display:flex;gap:1.75rem;align-items:center}
+  .nav-links a{
+    color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;
+    transition:color .2s;
+  }
+  .nav-links a:hover{color:var(--red)}
+  .nav-cta{
+    background:var(--red);color:#fff!important;
+    padding:.55rem 1.1rem;border-radius:999px;font-weight:600!important;
+    transition:background .2s;
+  }
+  .nav-cta:hover{background:var(--red-dark)}
+  .burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+
+  /* ========== HERO ========== */
+  .hero{
+    position:relative;
+    background:
+      linear-gradient(180deg,rgba(26,20,17,.55),rgba(26,20,17,.75)),
+      radial-gradient(ellipse at 30% 20%, #5a1316 0%, #2a0a0c 60%, #1a0506 100%);
+    color:#fff;
+    overflow:hidden;
+    padding:5rem 1.25rem 5rem;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(212,162,74,.04) 0 2px, transparent 2px 14px);
+    pointer-events:none;
+  }
+  .hero-inner{
+    max-width:1100px;margin:0 auto;
+    display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:center;
+    position:relative;
+  }
+  .eyebrow{
+    display:inline-block;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--gold-light);border:1px solid rgba(212,162,74,.4);
+    padding:.4rem .9rem;border-radius:999px;margin-bottom:1.5rem;
+  }
+  .hero h1{
+    font-family:'Noto Serif SC',serif;
+    font-size:clamp(2.4rem,5vw,4rem);
+    line-height:1.05;
+    letter-spacing:.01em;
+    margin-bottom:1.25rem;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--gold-light);
+    display:block;font-family:'Inter',sans-serif;font-weight:500;
+    font-size:.45em;letter-spacing:.32em;text-transform:uppercase;margin-bottom:.6rem;
+  }
+  .hero p.lead{
+    font-size:1.1rem;color:#ede2cb;max-width:46ch;margin-bottom:2rem;
+  }
+  .hero-cta{display:flex;gap:.75rem;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;
+    padding:.95rem 1.6rem;border-radius:999px;
+    font-weight:600;text-decoration:none;font-size:.98rem;
+    transition:transform .15s,background .2s,color .2s;
+    border:0;cursor:pointer;
+  }
+  .btn-primary{background:var(--red);color:#fff}
+  .btn-primary:hover{background:var(--red-dark);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:#fff}
+
+  .hero-visual{
+    display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  }
+  .hero-seal{
+    width:300px;height:300px;
+    background:
+      linear-gradient(135deg,#c8252b 0%,#9c1a20 100%);
+    box-shadow:
+      0 25px 60px -20px rgba(0,0,0,.6),
+      inset 0 0 0 4px #c8252b,
+      inset 0 0 0 6px var(--gold-light),
+      inset 0 0 0 10px #c8252b;
+    border-radius:14px;
+    display:grid;place-items:center;
+    position:relative;
+    transform:rotate(-5deg);
+    color:#fdeec5;
+    font-family:'Noto Serif SC',serif;
+  }
+  .hero-seal::before{
+    content:"";position:absolute;inset:14px;
+    border:1px dashed rgba(253,238,197,.35);
+    border-radius:6px;
+    pointer-events:none;
+  }
+  .hero-seal .seal-zh{
+    font-size:7.5rem;line-height:.9;font-weight:700;letter-spacing:-.04em;
+    text-shadow:0 2px 0 rgba(0,0,0,.15);
+  }
+  .hero-rating{
+    display:flex;flex-direction:column;align-items:center;gap:.4rem;
+    color:#ede2cb;
+  }
+  .hero-rating .stars{
+    color:var(--gold-light);font-size:1.3rem;letter-spacing:.2em;
+  }
+  .hero-rating .rating-text{
+    font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:#cdb98c;
+  }
+  .hero-rating .rating-text strong{color:#fff;font-weight:600}
+
+  /* ========== INFO STRIP ========== */
+  .info-strip{
+    background:var(--paper-2);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:2rem 1.25rem;
+  }
+  .info-grid{
+    max-width:1100px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;
+  }
+  .info-item{display:flex;align-items:flex-start;gap:.85rem}
+  .info-item .icon{
+    width:40px;height:40px;flex-shrink:0;
+    background:var(--red);color:var(--gold-light);
+    border-radius:50%;display:grid;place-items:center;
+    font-size:1.1rem;
+  }
+  .info-item h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);margin-bottom:.2rem;font-weight:600}
+  .info-item p{font-size:.95rem;line-height:1.4;color:var(--ink)}
+  .info-item a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold)}
+  .info-item a:hover{color:var(--red)}
+
+  /* ========== SECTIONS ========== */
+  section{padding:5rem 1.25rem}
+  .container{max-width:1100px;margin:0 auto}
+  .section-head{text-align:center;margin-bottom:3.5rem}
+  .section-head .eyebrow-2{
+    color:var(--red);font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;
+  }
+  .section-head h2{
+    font-family:'Noto Serif SC',serif;
+    font-size:clamp(2rem,4vw,2.8rem);
+    margin-top:.6rem;letter-spacing:.01em;
+  }
+  .section-head .divider{
+    display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1rem;
+    color:var(--gold);
+  }
+  .section-head .divider::before,
+  .section-head .divider::after{content:"";height:1px;background:var(--gold);flex:0 0 60px}
+
+  /* ========== STORY ========== */
+  .story{background:var(--paper)}
+  .story-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+  }
+  .story-text p{margin-bottom:1.1rem;color:#3a2f24}
+  .story-text p:first-of-type{font-size:1.15rem;color:var(--ink)}
+  .story-art{
+    aspect-ratio:1/1.1;
+    background:
+      linear-gradient(135deg,#5a1316 0%,#b8232a 100%);
+    border-radius:8px;
+    position:relative;
+    display:grid;place-items:center;
+    box-shadow:0 30px 60px -25px rgba(184,35,42,.5);
+    overflow:hidden;
+  }
+  .story-art::before{
+    content:"";position:absolute;inset:18px;
+    border:2px solid rgba(212,162,74,.4);
+    border-radius:6px;
+  }
+  .story-art .zh-big{
+    font-family:'Noto Serif SC',serif;
+    font-size:14rem;line-height:.9;font-weight:700;
+    color:var(--gold-light);
+    text-shadow:0 4px 30px rgba(0,0,0,.3);
+  }
+  .story-art .ribbon{
+    position:absolute;bottom:30px;left:0;right:0;
+    text-align:center;color:var(--gold-light);
+    font-size:.85rem;letter-spacing:.4em;text-transform:uppercase;
+  }
+
+  /* ========== MENU ========== */
+  .menu-section{background:var(--paper-2)}
+  .menu-tabs{
+    display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:3rem;
+  }
+  .menu-tab{
+    background:var(--paper);border:1px solid var(--line);
+    padding:.55rem 1.1rem;border-radius:999px;
+    cursor:pointer;font-size:.9rem;font-weight:500;color:var(--ink);
+    transition:all .2s;
+  }
+  .menu-tab:hover{border-color:var(--gold)}
+  .menu-tab.active{background:var(--red);color:#fff;border-color:var(--red)}
+
+  .menu-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .menu-cat{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:1.1rem 1.2rem 1rem;
+    position:relative;
+    break-inside:avoid;
+  }
+  .menu-cat-head{
+    border-bottom:1.5px solid var(--red);
+    padding-bottom:.45rem;margin-bottom:.6rem;
+    display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;
+  }
+  .menu-cat-head h3{
+    font-family:'Noto Serif SC',serif;
+    font-size:1.02rem;color:var(--red);letter-spacing:.02em;
+    line-height:1.2;
+  }
+  .menu-cat-head h3 small{
+    display:block;font-family:'Inter',sans-serif;
+    font-size:.65rem;color:var(--muted);font-weight:400;
+    text-transform:none;letter-spacing:0;margin-top:.1rem;
+  }
+  .menu-cat-head .zh-cat{font-family:'Noto Serif SC',serif;color:var(--gold);font-size:.95rem;flex-shrink:0}
+  .menu-list{list-style:none}
+  .menu-list li{
+    display:grid;
+    grid-template-columns:1.6rem 1fr auto;
+    gap:.45rem;align-items:baseline;
+    padding:.22rem 0;font-size:.82rem;line-height:1.35;
+  }
+  .menu-list .num{
+    color:var(--red);font-weight:600;
+    font-variant-numeric:tabular-nums;font-size:.78rem;
+  }
+  .menu-list .name{color:var(--ink)}
+  .menu-list .name small{display:block;color:var(--muted);font-size:.72rem;margin-top:.05rem;line-height:1.3}
+  .menu-list .price{
+    color:var(--ink);font-weight:600;
+    font-variant-numeric:tabular-nums;font-size:.82rem;
+  }
+  .menu-list .dots{display:none}
+
+  .menu-cat.span2{grid-column:span 2}
+  .menu-cat.span2 .menu-list{columns:2;column-gap:1.5rem}
+  .menu-cat.span2 .menu-list li{break-inside:avoid}
+
+  /* ========== RIJSTTAFELS ========== */
+  .rijsttafel-section{background:var(--paper)}
+  .rijsttafels{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .rijst-card{
+    background:linear-gradient(180deg,#fff 0%,var(--paper-2) 100%);
+    border:1px solid var(--line);
+    border-radius:8px;padding:1.75rem;
+    position:relative;overflow:hidden;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .rijst-card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -20px rgba(0,0,0,.15)}
+  .rijst-card .letter{
+    position:absolute;top:-15px;right:15px;
+    font-family:'Noto Serif SC',serif;
+    font-size:6rem;color:rgba(184,35,42,.08);font-weight:700;
+  }
+  .rijst-card h4{
+    font-family:'Noto Serif SC',serif;font-size:1.3rem;color:var(--red);margin-bottom:.3rem;
+  }
+  .rijst-card .sub{color:var(--muted);font-size:.85rem;margin-bottom:1rem}
+  .rijst-card .desc{font-size:.88rem;color:#3a2f24;margin-bottom:1.2rem;line-height:1.55}
+  .rijst-card .price-tag{
+    display:inline-block;
+    background:var(--red);color:#fff;
+    padding:.4rem .9rem;border-radius:999px;
+    font-weight:600;font-size:.95rem;
+  }
+
+  /* ========== HOURS / VISIT ========== */
+  .visit{
+    background:var(--ink);color:#f4e9d4;
+    padding:5rem 1.25rem;
+  }
+  .visit .section-head h2{color:#fff}
+  .visit .section-head .eyebrow-2{color:var(--gold-light)}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .hours-card{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(212,162,74,.25);
+    border-radius:8px;padding:2rem;
+  }
+  .hours-card h3{
+    font-family:'Noto Serif SC',serif;
+    color:var(--gold-light);font-size:1.4rem;margin-bottom:1.25rem;
+  }
+  .hours-list{list-style:none}
+  .hours-list li{
+    display:flex;justify-content:space-between;
+    padding:.7rem 0;border-bottom:1px solid rgba(212,162,74,.15);
+    font-size:.95rem;
+  }
+  .hours-list li:last-child{border-bottom:0}
+  .hours-list .day{color:#ede2cb}
+  .hours-list .time{color:#fff;font-variant-numeric:tabular-nums}
+  .hours-list .closed{color:#d4838a}
+
+  .visit-info p{color:#ede2cb;margin-bottom:1.2rem}
+  .visit-info p strong{color:#fff;display:block;font-size:1.1rem;font-family:'Noto Serif SC',serif;margin-bottom:.2rem}
+  .visit-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem}
+
+  /* ========== REVIEWS ========== */
+  .reviews{background:var(--paper-2);padding:5rem 1.25rem}
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .review-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:8px;padding:1.75rem;
+    display:flex;flex-direction:column;
+  }
+  .review-stars{color:var(--gold);margin-bottom:.8rem;letter-spacing:.1em}
+  .review-text{font-size:.95rem;color:#3a2f24;font-style:italic;flex:1;margin-bottom:1rem;line-height:1.6}
+  .review-text::before{content:"\201C";font-family:'Noto Serif SC',serif;font-size:2.5rem;color:var(--gold);line-height:0;margin-right:.2rem;vertical-align:-.4em}
+  .review-author{font-size:.85rem;color:var(--muted)}
+  .review-author strong{color:var(--ink);display:block}
+
+  .reviews-summary{
+    text-align:center;margin-bottom:3rem;
+    background:var(--paper);border:1px solid var(--line);border-radius:8px;
+    padding:1.75rem;max-width:420px;margin:0 auto 3rem;
+  }
+  .reviews-summary .score{font-size:3rem;font-weight:700;color:var(--red);font-family:'Noto Serif SC',serif;line-height:1}
+  .reviews-summary .stars-big{color:var(--gold);font-size:1.4rem;letter-spacing:.15em;margin:.4rem 0}
+  .reviews-summary .count{color:var(--muted);font-size:.9rem}
+
+  /* ========== FOOTER ========== */
+  footer{
+    background:#0d0805;color:#9b8e75;
+    padding:3.5rem 1.25rem 1.5rem;
+    text-align:center;
+  }
+  footer .foot-brand{
+    font-family:'Noto Serif SC',serif;color:var(--gold-light);font-size:1.6rem;margin-bottom:.4rem;
+  }
+  footer .foot-sub{font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;margin-bottom:1.5rem}
+  footer .foot-info{display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;font-size:.9rem;margin-bottom:2rem}
+  footer .foot-info a{color:#cdb98c;text-decoration:none}
+  footer .foot-info a:hover{color:#fff}
+  footer .foot-bottom{
+    border-top:1px solid rgba(212,162,74,.15);
+    padding-top:1.5rem;font-size:.8rem;color:#6b5e4c;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width:880px){
+    .hero-inner{grid-template-columns:1fr;gap:2rem}
+    .hero-stamp{max-width:280px;justify-self:center}
+    .info-grid{grid-template-columns:repeat(2,1fr)}
+    .story-grid{grid-template-columns:1fr;gap:2.5rem}
+    .story-art{max-width:380px;margin:0 auto;width:100%}
+    .menu-cats{grid-template-columns:1fr;gap:1rem}
+    .menu-cat.span2{grid-column:span 1}
+    .menu-cat.span2 .menu-list{columns:1}
+    .rijsttafels{grid-template-columns:1fr;gap:1rem}
+    .visit-grid{grid-template-columns:1fr}
+    .reviews-grid{grid-template-columns:1fr}
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;padding:1rem;gap:.5rem}
+    .nav-links.open{display:flex}
+    .burger{display:block}
+    section{padding:3.5rem 1.25rem}
+  }
+  @media (max-width:520px){
+    .info-grid{grid-template-columns:1fr}
+    .story-art .zh-big{font-size:9rem}
+    .topbar{font-size:.78rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div><span class="open">Nu geopend</span> · Sluit om 22.00</div>
+  <div>📞 <a href="tel:+31534350909">053 - 43 50 909</a> · Maanstraat 157, Enschede</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="brand">
+    <div class="brand-mark zh">珍</div>
+    <div class="brand-text">
+      <strong>Jumbo</strong>
+      <span>Afhaalcentrum · Enschede</span>
+    </div>
+  </a>
+  <button class="burger" aria-label="Menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+  <div class="nav-links" id="navlinks">
+    <a href="#story">Over ons</a>
+    <a href="#menu">Menukaart</a>
+    <a href="#rijsttafels">Rijsttafels</a>
+    <a href="#visit">Openingstijden</a>
+    <a href="#reviews">Reviews</a>
+    <a href="tel:+31534350909" class="nav-cta">Bestellen</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Sinds jaar en dag in Enschede</span>
+      <h1>
+        <em>Chinees · Indisch · Surinaams</em>
+        Afhaalcentrum<br>Jumbo
+      </h1>
+      <p class="lead">
+        Vers bereid afhaaleten uit drie keukens — van klassieke Babi Pangang en Tjap Tjoy tot Surinaamse Moksie Metie en Roti. Al generaties lang een vertrouwd adres in Winkelcentrum Twekkelerveld.
+      </p>
+      <div class="hero-cta">
+        <a href="tel:+31534350909" class="btn btn-primary">📞 Bel om te bestellen</a>
+        <a href="#menu" class="btn btn-ghost">Bekijk de menukaart</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-seal" aria-hidden="true">
+        <div class="seal-zh">珍寶</div>
+      </div>
+      <div class="hero-rating">
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <div class="rating-text"><strong>4,6</strong> · 433 Google reviews</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- INFO STRIP -->
+<section class="info-strip" style="padding:2rem 1.25rem">
+  <div class="info-grid">
+    <div class="info-item">
+      <div class="icon">📍</div>
+      <div>
+        <h4>Adres</h4>
+        <p>Maanstraat 157<br>7521 EE Enschede<br><small style="color:var(--muted)">WC Twekkelerveld</small></p>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="icon">📞</div>
+      <div>
+        <h4>Bestellen</h4>
+        <p><a href="tel:+31534350909">053 - 43 50 909</a></p>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="icon">🕒</div>
+      <div>
+        <h4>Geopend</h4>
+        <p>Di t/m zo · 11.30 – 22.00<br><small style="color:var(--muted)">Maandag gesloten</small></p>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="icon">🥡</div>
+      <div>
+        <h4>Service</h4>
+        <p>Afhaal · Catering<br><small style="color:var(--muted)">Cash & PIN · Telefonisch bestellen</small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-art" aria-hidden="true">
+        <div class="zh-big">珍寶</div>
+        <div class="ribbon">Open Keuken</div>
+      </div>
+      <div class="story-text">
+        <div class="section-head" style="text-align:left;margin-bottom:1.5rem">
+          <span class="eyebrow-2">Over Jumbo</span>
+          <h2>Drie keukens, één vertrouwd adres</h2>
+        </div>
+        <p>Bij Afhaalcentrum Jumbo combineren we al jaren de Chinese, Indische en Surinaamse keuken onder één dak. Vers bereid, met aandacht en met de smaken waar Enschede van houdt.</p>
+        <p>Of u nu komt voor een klassieke Babi Pangang Speciaal, een stevige Nasi Rames, fijne Bami met grote garnalen, of een Surinaamse Moksie Metie met roti — het wordt voor u op het moment van bestelling klaargemaakt.</p>
+        <p>U vindt ons in Winkelcentrum Twekkelerveld aan de Maanstraat. Bestellen gaat het makkelijkst telefonisch; u kunt uw bestelling ophalen zodra deze klaar is. Voor groepen verzorgen we ook catering — vraag gerust naar de mogelijkheden.</p>
+        <p style="font-style:italic;color:var(--muted);border-left:3px solid var(--gold);padding-left:1rem;margin-top:1.5rem">
+          “Sinds jaar en dag één van de beste afhaal Chinese restaurants van Enschede.” — Rob, Local Guide
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow-2">Menukaart</span>
+      <h2>Onze Gerechten</h2>
+      <div class="divider zh">珍寶</div>
+      <p style="color:var(--muted);margin-top:1rem;font-size:.95rem">Alle prijzen zijn inclusief BTW · Prijslijst april 2024</p>
+    </div>
+
+    <div class="menu-cats">
+
+      <!-- SOEPEN -->
+      <div class="menu-cat">
+        <div class="menu-cat-head">
+          <h3>Soepen</h3><span class="zh-cat">湯</span>
+        </div>
+        <ul class="menu-list">
+          <li><span class="num">1</span><span class="name">Kippensoep</span><span class="dots"></span><span class="price">€ 4,50</span></li>
+          <li><span class="num">2</span><span class="name">Tomatensoep</span><span class="dots"></span><span class="price">€ 4,75</span></li>
+          <li><span class="num">3</span><span class="name">Groentesoep</span><span class="dots"></span><span class="price">€ 4,75</span></li>
+          <li><span class="num">4</span><span class="name">Champignonsoep</span><span class="dots"></span><span class="price">€ 4,75</span></li>
+          <li><span class="num">5</span><span class="name">Wan Tan soep<small>in flensjes gewikkelde gehaktballetjes</small></span><span class="dots"></span><span class="price">€ 4,75</span></li>
+        </ul>
+      </div>
+
+      <!-- VOOR- EN BIJGERECHTEN -->
+      <div class="menu-cat">
+        <div class="menu-cat-head">
+          <h3>Voor- en Bijgerechten</h3><span class="zh-cat">前菜</span>
+        </div>
+        <ul class="menu-list">
+          <li><span class="num">6</span><span class="name">Kroepoek</span><span class="dots"></span><span class="price">€ 3,00</span></li>
+          <li><span class="num">7</span><span class="name">Loempia speciaal</span><span class="dots"></span><span class="price">€ 6,00</span></li>
+          <li><span class="num">8</span><span class="name">Loempia "Jumbo"</span><span class="dots"></span><span class="price">€ 9,00</span></li>
+          <li><span class="num">9</span><span class="name">Loempia met Babi Pangang &amp; 2 stokjes saté</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">10</span><span class="name">Vietnamese loempia (3 stuks)</span><span class="dots"></span><span class="price">€ 5,00</span></li>
+          <li><span class="num">11</span><span class="name">Mini Loempia's (5 stuks)</span><span class="dots"></span><span class="price">€ 4,75</span></li>
+          <li><span class="num">12</span><span class="name">Pangsit Goreng met saus</span><span class="dots"></span><span class="price">€ 7,75</span></li>
+          <li><span class="num">13</span><span class="name">Pisang Goreng (gebakken banaan)</span><span class="dots"></span><span class="price">€ 5,00</span></li>
+          <li><span class="num">14</span><span class="name">Hors d'oeuvre "Jumbo"<small>2 Vietnamese loempia, 2 Pisang Goreng, 2 saté, Pangsit en 2 boorden Atjar</small></span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">15</span><span class="name">Atjar of Atjar Ketimoen</span><span class="dots"></span><span class="price">€ 4,00</span></li>
+          <li><span class="num">16</span><span class="name">Saté Babi (varkensvlees)</span><span class="dots"></span><span class="price">€ 7,75</span></li>
+          <li><span class="num">17</span><span class="name">Saté Ajam (kippenvlees)</span><span class="dots"></span><span class="price">€ 7,50</span></li>
+          <li><span class="num">18</span><span class="name">Saté Dieding (gamalen)</span><span class="dots"></span><span class="price">€ 9,75</span></li>
+          <li><span class="num">19</span><span class="name">Gado, 1/4 kip met saus</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">20</span><span class="name">Diverse sauzen (saté saus, pikante saus, oestersaus of tomatensaus)</span><span class="dots"></span><span class="price">€ 3,50</span></li>
+        </ul>
+      </div>
+
+      <!-- INDISCHE GERECHTEN -->
+      <div class="menu-cat">
+        <div class="menu-cat-head">
+          <h3>Indische Gerechten</h3><span class="zh-cat">印</span>
+        </div>
+        <ul class="menu-list">
+          <li><span class="num">21</span><span class="name">Nasi Rames gewoon</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">22</span><span class="name">Nasi Rames speciaal (1/4 kip met saté)</span><span class="dots"></span><span class="price">€ 14,00</span></li>
+          <li><span class="num">23</span><span class="name">Bami Rames gewoon</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">24</span><span class="name">Bami Rames speciaal (1/4 kip met saté)</span><span class="dots"></span><span class="price">€ 14,00</span></li>
+          <li><span class="num">25</span><span class="name">Gado Gado met rijst (vegetarisch)</span><span class="dots"></span><span class="price">€ 12,00</span></li>
+          <li><span class="num">26</span><span class="name">Indisch Foe Yong Hai – rijst (vegetarisch)<small>omelet en groenten in pindasaus</small></span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">27</span><span class="name">Daging Smoor – rijst<small>rundvlees, kippenvlees, zachte pikante saus</small></span><span class="dots"></span><span class="price">€ 13,25</span></li>
+          <li><span class="num">28</span><span class="name">Babi Pedis (hete) – rijst, kippenvlees</span><span class="dots"></span><span class="price">€ 16,25</span></li>
+          <li><span class="num">29</span><span class="name">Ajam Pedis (hete) – rijst, kippenvlees, groenten, scherpe sauzen</span><span class="dots"></span><span class="price">€ 16,25</span></li>
+          <li><span class="num">30</span><span class="name">Ajam Madoja – rijst, kipfilet, pinda saus</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">31</span><span class="name">Ajam Menah – rijst, kipfilet, ananas, Roedjak saus</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">32</span><span class="name">Sis Kay – rijst, kipfilet, omelet, groenten</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">33</span><span class="name">Gedang Pedis (heet) – rijst<small>grote garnalen, groenten, scherpe sauzen</small></span><span class="dots"></span><span class="price">€ 18,75</span></li>
+          <li><span class="num">33a</span><span class="name">Zee Pedis – rijst<small>grote garnalen, kipfilet, groenten, zacht pikante saus</small></span><span class="dots"></span><span class="price">€ 14,25</span></li>
+        </ul>
+      </div>
+
+      <!-- NASI GERECHTEN -->
+      <div class="menu-cat">
+        <div class="menu-cat-head">
+          <h3>Nasi Gerechten</h3><span class="zh-cat">飯</span>
+        </div>
+        <ul class="menu-list">
+          <li><span class="num">34</span><span class="name">Nasi Goreng gewoon</span><span class="dots"></span><span class="price">€ 7,00</span></li>
+          <li><span class="num">35</span><span class="name">Nasi Goreng speciaal</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">36</span><span class="name">Nasi Goreng saté (3 stokjes)</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">37</span><span class="name">Nasi Goreng met 1/2 kip</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">38</span><span class="name">Nasi kipfilet met groenten</span><span class="dots"></span><span class="price">€ 12,50</span></li>
+          <li><span class="num">39</span><span class="name">Nasi varkensvlees (met groenten)</span><span class="dots"></span><span class="price">€ 12,50</span></li>
+          <li><span class="num">40</span><span class="name">Nasi rundvlees (met groenten)</span><span class="dots"></span><span class="price">€ 12,50</span></li>
+          <li><span class="num">41</span><span class="name">Nasi Babi Pangang</span><span class="dots"></span><span class="price">€ 12,50</span></li>
+          <li><span class="num">42</span><span class="name">Nasi Tjap Tjoy (met groenten)</span><span class="dots"></span><span class="price">€ 11,75</span></li>
+          <li><span class="num">43</span><span class="name">Nasi Foe Yong Hai (Indische stijl – omelet)</span><span class="dots"></span><span class="price">€ 11,75</span></li>
+          <li><span class="num">44</span><span class="name">Nasi Chow Chow (Kantonese stijl – rijst)</span><span class="dots"></span><span class="price">€ 12,50</span></li>
+          <li><span class="num">45</span><span class="name">Nasi Djawa</span><span class="dots"></span><span class="price">€ 12,75</span></li>
+          <li><span class="num">46</span><span class="name">Nasi kerrie (met kleine garnalen)</span><span class="dots"></span><span class="price">€ 12,75</span></li>
+          <li><span class="num">47</span><span class="name">Nasi Tjap met grote garnalen, kipfilet, varkensvlees en groenten</span><span class="dots"></span><span class="price">€ 17,00</span></li>
+          <li><span class="num">48</span><span class="name">Nasi Foe Yong Hai, Koe Loe Yuk en saté</span><span class="dots"></span><span class="price">€ 17,50</span></li>
+          <li><span class="num">49</span><span class="name">Nasi "Jumbo"<small>Chinese Nasi met Babi Pangang, saté, gebakken banaan en Chinees fruit</small></span><span class="dots"></span><span class="price">€ 17,50</span></li>
+        </ul>
+      </div>
+
+      <!-- BAMI GERECHTEN -->
+      <div class="menu-cat">
+        <div class="menu-cat-head">
+          <h3>Bami Gerechten</h3><span class="zh-cat">麵</span>
+        </div>
+        <ul class="menu-list">
+          <li><span class="num">48</span><span class="name">Bami Goreng gewoon</span><span class="dots"></span><span class="price">€ 6,75</span></li>
+          <li><span class="num">49</span><span class="name">Bami Goreng speciaal (1/4 kip en saté)</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">50</span><span class="name">Bami Goreng saté (3 stokjes)</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">51</span><span class="name">Bami Goreng met 1/2 Kip</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">52</span><span class="name">Bami kipfilet (met groenten)</span><span class="dots"></span><span class="price">€ 12,50</span></li>
+          <li><span class="num">53</span><span class="name">Bami varkensvlees (met groenten)</span><span class="dots"></span><span class="price">€ 12,50</span></li>
+          <li><span class="num">54</span><span class="name">Bami rundvlees (met groenten)</span><span class="dots"></span><span class="price">€ 12,50</span></li>
+          <li><span class="num">55</span><span class="name">Bami grote garnalen (met groenten)</span><span class="dots"></span><span class="price">€ 17,00</span></li>
+          <li><span class="num">56</span><span class="name">Bami combinatie met Babi Pangang</span><span class="dots"></span><span class="price">€ 12,50</span></li>
+          <li><span class="num">57</span><span class="name">Bami Tjap met grote garnalen, kipfilet, varkensvlees en groenten</span><span class="dots"></span><span class="price">€ 17,00</span></li>
+          <li><span class="num">58</span><span class="name">Bami Foe Yong Hai, Koe Loe Yuk en saté</span><span class="dots"></span><span class="price">€ 17,50</span></li>
+        </ul>
+      </div>
+
+      <!-- CHINESE FIJNE BAMI -->
+      <div class="menu-cat">
+        <div class="menu-cat-head">
+          <h3>Chinese Fijne Bami</h3><span class="zh-cat">細麵</span>
+        </div>
+        <ul class="menu-list">
+          <li><span class="num">59</span><span class="name">Chinese fijne Bami varkensvlees</span><span class="dots"></span><span class="price">€ 12,25</span></li>
+          <li><span class="num">60</span><span class="name">Chinese fijne Bami rundvlees</span><span class="dots"></span><span class="price">€ 12,25</span></li>
+          <li><span class="num">61</span><span class="name">Chinese fijne Bami kipfilet</span><span class="dots"></span><span class="price">€ 12,25</span></li>
+          <li><span class="num">62</span><span class="name">Chinese fijne Bami speciaal (1/4 kip met saté)</span><span class="dots"></span><span class="price">€ 16,00</span></li>
+          <li><span class="num">63</span><span class="name">Chinese fijne Bami grote garnalen</span><span class="dots"></span><span class="price">€ 17,00</span></li>
+          <li><span class="num">64</span><span class="name">Bami Djawa (Indische stijl – scherp)</span><span class="dots"></span><span class="price">€ 13,25</span></li>
+          <li><span class="num">65</span><span class="name">Bami "Jumbo"<small>Chinese Bami met Babi Pangang, gegrilde vlees, saté, gebakken banaan en Chinees fruit</small></span><span class="dots"></span><span class="price">€ 17,50</span></li>
+        </ul>
+      </div>
+
+      <!-- MIHOEN -->
+      <div class="menu-cat">
+        <div class="menu-cat-head">
+          <h3>Mihoen Gerechten <small style="color:var(--muted);font-size:.7rem;font-weight:400;text-transform:none;letter-spacing:0">(witte dunne mie)</small></h3><span class="zh-cat">米粉</span>
+        </div>
+        <ul class="menu-list">
+          <li><span class="num">66</span><span class="name">Mihoen varkensvlees</span><span class="dots"></span><span class="price">€ 12,50</span></li>
+          <li><span class="num">67</span><span class="name">Mihoen rundvlees</span><span class="dots"></span><span class="price">€ 12,50</span></li>
+          <li><span class="num">68</span><span class="name">Mihoen kipfilet</span><span class="dots"></span><span class="price">€ 12,50</span></li>
+          <li><span class="num">69</span><span class="name">Mihoen speciaal (1/4 kip en saté)</span><span class="dots"></span><span class="price">€ 16,00</span></li>
+          <li><span class="num">70</span><span class="name">Mihoen Djawa (Indische stijl)</span><span class="dots"></span><span class="price">€ 13,25</span></li>
+          <li><span class="num">71</span><span class="name">Mihoen Singapore (kerriesmaak)</span><span class="dots"></span><span class="price">€ 13,25</span></li>
+          <li><span class="num">72</span><span class="name">Mihoen Tjap (met grote garnalen, kipfilet, varkensvlees, groenten)</span><span class="dots"></span><span class="price">€ 17,00</span></li>
+          <li><span class="num">73</span><span class="name">Mihoen combinatie met Foe Yong Hai, Koe Loe Yuk en saté</span><span class="dots"></span><span class="price">€ 18,25</span></li>
+        </ul>
+      </div>
+
+      <!-- SURINAAMSE GERECHTEN -->
+      <div class="menu-cat">
+        <div class="menu-cat-head">
+          <h3>Surinaamse Gerechten</h3><span class="zh-cat">蘇</span>
+        </div>
+        <ul class="menu-list">
+          <li><span class="num">74</span><span class="name">Moksie Metie</span><span class="dots"></span><span class="price">€ 14,00</span></li>
+          <li><span class="num">75</span><span class="name">Moksie Metie met Surinaamse nasi</span><span class="dots"></span><span class="price">€ 16,50</span></li>
+          <li><span class="num">76</span><span class="name">Moksie Metie met Surinaamse bami</span><span class="dots"></span><span class="price">€ 16,00</span></li>
+          <li><span class="num">76a</span><span class="name">Gegrilde platijes vlees met rijst en scherpe knoflook · ketjapsaus</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">77</span><span class="name">Surinaamse Nasi Goreng gewoon</span><span class="dots"></span><span class="price">€ 10,50</span></li>
+          <li><span class="num">78</span><span class="name">Surinaamse Nasi Goreng speciaal (1/4 kip en saté)</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">79</span><span class="name">Surinaamse Bami Goreng gewoon</span><span class="dots"></span><span class="price">€ 10,50</span></li>
+          <li><span class="num">80</span><span class="name">Surinaamse Bami Goreng speciaal (1/4 kip en saté)</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">81</span><span class="name">Surinaamse Bami Goreng (met varkensvlees)</span><span class="dots"></span><span class="price">€ 13,25</span></li>
+          <li><span class="num">82</span><span class="name">Gebraden kip met rijst en scherpe knoflook · ketjapsaus</span><span class="dots"></span><span class="price">€ 13,25</span></li>
+        </ul>
+      </div>
+
+      <!-- VEGETARISCH -->
+      <div class="menu-cat">
+        <div class="menu-cat-head">
+          <h3>Vegetarische Gerechten</h3><span class="zh-cat">素</span>
+        </div>
+        <ul class="menu-list">
+          <li><span class="num">83</span><span class="name">Loempia vegetarisch</span><span class="dots"></span><span class="price">€ 5,75</span></li>
+          <li><span class="num">84</span><span class="name">Nasi vegetarisch</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">85</span><span class="name">Bami vegetarisch</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">86</span><span class="name">Tjap Tjoy vegetarisch · rijst</span><span class="dots"></span><span class="price">€ 11,25</span></li>
+          <li><span class="num">87</span><span class="name">Foe Yong Hai vegetarisch · rijst</span><span class="dots"></span><span class="price">€ 11,25</span></li>
+          <li><span class="num">88</span><span class="name">Mihoen vegetarisch</span><span class="dots"></span><span class="price">€ 11,25</span></li>
+        </ul>
+      </div>
+
+      <!-- GROENTEN -->
+      <div class="menu-cat">
+        <div class="menu-cat-head">
+          <h3>Groenten Gerechten</h3><span class="zh-cat">蔬</span>
+        </div>
+        <ul class="menu-list">
+          <li><span class="num">83</span><span class="name">Tjap Tjoy varkensvlees · rijst</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">84</span><span class="name">Tjap Tjoy rundvlees · rijst</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">85</span><span class="name">Tjap Tjoy met kipfilet · rijst</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">86</span><span class="name">Tjap Tjoy speciaal · rijst<small>met grote garnalen, kipfilet en varkensvlees</small></span><span class="dots"></span><span class="price">€ 17,75</span></li>
+          <li><span class="num">87</span><span class="name">Tjap Tjoy "Jumbo" · rijst<small>met Babi Pangang, saté en Atjar</small></span><span class="dots"></span><span class="price">€ 17,75</span></li>
+        </ul>
+      </div>
+
+      <!-- EIER -->
+      <div class="menu-cat">
+        <div class="menu-cat-head">
+          <h3>Eier Gerechten <small style="color:var(--muted);font-size:.7rem;font-weight:400;text-transform:none;letter-spacing:0">(omelet)</small></h3><span class="zh-cat">蛋</span>
+        </div>
+        <ul class="menu-list">
+          <li><span class="num">88</span><span class="name">Foe Yong Hai varkensvlees · rijst</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">89</span><span class="name">Foe Yong Hai rundvlees · rijst</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">90</span><span class="name">Foe Yong Hai kipfilet · rijst</span><span class="dots"></span><span class="price">€ 11,00</span></li>
+          <li><span class="num">91</span><span class="name">Foe Yong Hai speciaal · rijst<small>met grote garnalen, kipfilet en varkensvlees</small></span><span class="dots"></span><span class="price">€ 16,75</span></li>
+          <li><span class="num">92</span><span class="name">Foe Yong Hai "Jumbo" · rijst<small>met Babi Pangang, saté en Atjar</small></span><span class="dots"></span><span class="price">€ 17,75</span></li>
+        </ul>
+      </div>
+
+      <!-- VLEES -->
+      <div class="menu-cat">
+        <div class="menu-cat-head">
+          <h3>Vlees Gerechten</h3><span class="zh-cat">肉</span>
+        </div>
+        <ul class="menu-list">
+          <li><span class="num">93</span><span class="name">Babi Pangang (mager vlees)</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">94</span><span class="name">Babi Pangang Speciaal</span><span class="dots"></span><span class="price">€ 16,75</span></li>
+          <li><span class="num">95</span><span class="name">Babi Pangang "Jumbo"<small>3 soorten Babi Pangang</small></span><span class="dots"></span><span class="price">€ 18,25</span></li>
+          <li><span class="num">96</span><span class="name">Babi Pangang Speciaal · rijst<small>varkensvlees, plakjes ketjapsaus</small></span><span class="dots"></span><span class="price">€ 16,75</span></li>
+          <li><span class="num">97</span><span class="name">Tja Siew · rijst<small>gegrilde Chinese Babi Pangang</small></span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">98</span><span class="name">Koe Loe Yuk · rijst<small>gepaneerde varkensvleesblokjes, zoetzure saus</small></span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">99</span><span class="name">Varkensvlees champignons · rijst</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">100</span><span class="name">Varkensvlees kerrie · rijst</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">101</span><span class="name">Rundvlees champignons · rijst</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">102</span><span class="name">Rundvlees kerrie · rijst</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">103</span><span class="name">Rundvlees ananas · rijst</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">104</span><span class="name">Rundvlees Tau Si · rijst<small>(zwarte boontjessaus)</small></span><span class="dots"></span><span class="price">€ 18,25</span></li>
+        </ul>
+      </div>
+
+      <!-- KIP -->
+      <div class="menu-cat">
+        <div class="menu-cat-head">
+          <h3>Kip Gerechten</h3><span class="zh-cat">雞</span>
+        </div>
+        <ul class="menu-list">
+          <li><span class="num">105</span><span class="name">Kip champignons · rijst</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">106</span><span class="name">Kip kerrie · rijst</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">107</span><span class="name">Kip ananas · rijst</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">108</span><span class="name">Kip Cashewnoten</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">109</span><span class="name">Koe Loe Kai · rijst<small>gepaneerde kippenvleesblokjes, zoetzure saus</small></span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">110</span><span class="name">Ajam Madaja · rijst</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">111</span><span class="name">Ajam Pangit (met pindasaus) · rijst</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+          <li><span class="num">112</span><span class="name">Ajam Ketjap · rijst</span><span class="dots"></span><span class="price">€ 14,25</span></li>
+        </ul>
+      </div>
+
+      <!-- VIS -->
+      <div class="menu-cat">
+        <div class="menu-cat-head">
+          <h3>Vis · Chinese Specialiteiten</h3><span class="zh-cat">魚</span>
+        </div>
+        <ul class="menu-list">
+          <li><span class="num">116</span><span class="name">Ton Koe Ha · rijst<small>Chin. Champignons, oestersaus</small></span><span class="dots"></span><span class="price">€ 18,25</span></li>
+          <li><span class="num">117</span><span class="name">Kerrie Ha · rijst<small>grote garnalen, groenten, kerriesaus</small></span><span class="dots"></span><span class="price">€ 18,25</span></li>
+          <li><span class="num">118</span><span class="name">Pa Lo Ha · rijst<small>gepaneerde grote garnalen, aparte saus</small></span><span class="dots"></span><span class="price">€ 18,25</span></li>
+          <li><span class="num">119</span><span class="name">Cha Tai Ha · rijst</span><span class="dots"></span><span class="price">€ 18,25</span></li>
+          <li><span class="num">120</span><span class="name">Tahoe pot · rijst</span><span class="dots"></span><span class="price">€ 17,75</span></li>
+          <li><span class="num">120a</span><span class="name">Seafood pot · rijst<small>grote garnalen, krab, inktvis, visballetjes en groenten in oestersaus</small></span><span class="dots"></span><span class="price">€ 18,25</span></li>
+          <li><span class="num">121</span><span class="name">Chow San Siem · rijst<small>grote garnalen, kipfilet, varkensvlees, groenten, Hoi-Sin saus</small></span><span class="dots"></span><span class="price">€ 18,25</span></li>
+          <li><span class="num">122</span><span class="name">Eend Roedjak · rijst<small>gemodelide Pekingeend, pikante saus</small></span><span class="dots"></span><span class="price">€ 18,50</span></li>
+          <li><span class="num">123</span><span class="name">Eend Gon Bao · rijst<small>geroosterde Pekingeend, scherpe saus</small></span><span class="dots"></span><span class="price">€ 18,50</span></li>
+        </ul>
+      </div>
+
+      <!-- SPECIAAL AANBEVOLEN -->
+      <div class="menu-cat">
+        <div class="menu-cat-head">
+          <h3>Speciaal Aanbevolen</h3><span class="zh-cat">薦</span>
+        </div>
+        <ul class="menu-list">
+          <li><span class="num">124</span><span class="name">Kong Po Yuk · rijst<small>varkensvlees in extra scherpe saus</small></span><span class="dots"></span><span class="price">€ 17,00</span></li>
+          <li><span class="num">125</span><span class="name">Kong Po Kai · rijst<small>kipfilet in extra scherpe saus</small></span><span class="dots"></span><span class="price">€ 17,00</span></li>
+          <li><span class="num">126</span><span class="name">Hui Koo kip · rijst<small>gefriture kipflethaspjes met groenten in hartig pikante saus</small></span><span class="dots"></span><span class="price">€ 17,00</span></li>
+          <li><span class="num">127</span><span class="name">Tjap Tjoy Djawa · rijst<small>groenten, kipfilet, varkensvlees met saté</small></span><span class="dots"></span><span class="price">€ 17,00</span></li>
+          <li><span class="num">128</span><span class="name">Gedang Goreng – varkensvlees Koe Loe Yuk · rijst<small>gepaneerde kipfletshaspjes in zoetzure saus</small></span><span class="dots"></span><span class="price">€ 17,00</span></li>
+          <li><span class="num">129</span><span class="name">Ikan Djawa · rijst<small>gefriturude visflet met groenten</small></span><span class="dots"></span><span class="price">€ 18,25</span></li>
+        </ul>
+      </div>
+
+      <!-- COMBINATIE MENU'S -->
+      <div class="menu-cat span2">
+        <div class="menu-cat-head">
+          <h3>Combinatie Menu's <small style="color:var(--muted);font-size:.7rem;font-weight:400;text-transform:none;letter-spacing:0">(met nasi of bami)</small></h3><span class="zh-cat">套餐</span>
+        </div>
+        <ul class="menu-list">
+          <li><span class="num">M1</span><span class="name">Ma Yuk Menu — rundvlees, Babi Pangang, 2 stokjes saté</span><span class="dots"></span><span class="price">€ 15,50</span></li>
+          <li><span class="num">M2</span><span class="name">Foe Yuk Menu — Foe Yong Hai, Babi Pangang en 2 stokjes saté</span><span class="dots"></span><span class="price">€ 15,50</span></li>
+          <li><span class="num">M3</span><span class="name">Tjap Yuk Menu — Tjap Tjoy, Babi Pangang en 2 stokjes saté</span><span class="dots"></span><span class="price">€ 15,50</span></li>
+          <li><span class="num">M4</span><span class="name">Koe Yuk Menu — Koe Loe Yuk, Babi Pangang en 2 stokjes saté</span><span class="dots"></span><span class="price">€ 15,50</span></li>
+          <li><span class="num">M5</span><span class="name">Ketjap Yuk Menu — Ajam Ketjap, Babi Pangang, 2 stokjes saté</span><span class="dots"></span><span class="price">€ 15,50</span></li>
+          <li><span class="num">M6</span><span class="name">Ngo Yuk Menu — Ha Yuk Menu, gepaneerde grote garnalen, Babi Pangang, 2 stokjes saté</span><span class="dots"></span><span class="price">€ 15,50</span></li>
+          <li><span class="num">M7</span><span class="name">Lee Yuk Menu — Kip kerrie, Babi Pangang, 2 stokjes saté</span><span class="dots"></span><span class="price">€ 15,50</span></li>
+          <li><span class="num">M8</span><span class="name">Ma Tjap Menu — Tjap Tjoy rundvlees, 2 stokjes saté</span><span class="dots"></span><span class="price">€ 15,50</span></li>
+          <li><span class="num">M9</span><span class="name">Ma Foe Menu — rundvlees, Foe Yong Hai, Atjar, 2 stokjes saté</span><span class="dots"></span><span class="price">€ 15,50</span></li>
+          <li><span class="num">M10</span><span class="name">Koe Foe Menu — Koe Loe Yuk, Foe Yong Hai, 2 stokjes saté</span><span class="dots"></span><span class="price">€ 15,50</span></li>
+          <li><span class="num">M11</span><span class="name">Foe Foe Menu — Foe Yong Hai, kip champignons, 2 stokjes saté</span><span class="dots"></span><span class="price">€ 15,50</span></li>
+          <li><span class="num">M12</span><span class="name">Foe Tjap Menu — Foe Yong Hai, Tjap Tjoy, 2 stokjes saté</span><span class="dots"></span><span class="price">€ 15,50</span></li>
+        </ul>
+      </div>
+
+      <!-- VOORDEELMENU'S -->
+      <div class="menu-cat span2" style="background:linear-gradient(180deg,#fff8eb 0%,var(--paper) 100%);border-color:var(--gold)">
+        <div class="menu-cat-head" style="border-color:var(--gold)">
+          <h3 style="color:var(--gold)">Voordeelmenu's</h3><span class="zh-cat">特</span>
+        </div>
+        <ul class="menu-list">
+          <li><span class="num">V1</span><span class="name">1/2 Tjap Tjoy (groenten, varkensvlees, kipfilet en kleine garnalen) — 2 krabsticks en Babi Pangang · met rijst</span><span class="dots"></span><span class="price">€ 16,00</span></li>
+          <li><span class="num">V2</span><span class="name">Foe Yong Hai, Babi Pangang en 2 stokjes saté · met rijst</span><span class="dots"></span><span class="price">€ 16,00</span></li>
+          <li><span class="num">V3</span><span class="name">1/2 Babi Pangang, 1/2 Kanton Koe Loe Kai, gepaneerde kip in zoetzure saus · met rijst</span><span class="dots"></span><span class="price">€ 16,00</span></li>
+          <li><span class="num">V4</span><span class="name">Nasi of Bami Djawa speciaal — scherpe Nasi of fijne Bami met Babi Pangang en 2 stokjes saté</span><span class="dots"></span><span class="price">€ 17,25</span></li>
+        </ul>
+        <div style="background:rgba(212,162,74,.15);border:1px solid var(--gold);border-radius:6px;padding:.85rem 1rem;margin-top:1rem;font-size:.85rem;color:var(--ink)">
+          <strong>In plaats van:</strong> met Nasi of Bami € 2,50 extra · met Mihoen of Chinese fijne Bami € 5,25 extra · met Surinaamse nasi of bami € 5,25 extra
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RIJSTTAFELS -->
+<section id="rijsttafels" class="rijsttafel-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow-2">Voor groep en familie</span>
+      <h2>Rijsttafels</h2>
+      <div class="divider zh">米飯</div>
+      <p style="color:var(--muted);margin-top:1rem;font-size:.95rem">Compleet uit eten zonder uit huis — kies uit zes verschillende rijsttafels.</p>
+    </div>
+
+    <div class="rijsttafels">
+      <div class="rijst-card">
+        <span class="letter">A</span>
+        <h4>Indische Rijsttafel</h4>
+        <p class="sub">1 persoon</p>
+        <p class="desc">Rundvlees, Foe Yong Hai, kip, saté, kool, boontjes, spiegelei, Atjar, Taugé, cocos, pinda's, kroepoek en rijst.</p>
+        <span class="price-tag">€ 16,75</span>
+      </div>
+
+      <div class="rijst-card">
+        <span class="letter">B</span>
+        <h4>Indische Rijsttafel</h4>
+        <p class="sub">2 personen</p>
+        <p class="desc">Rundvlees, Indische Foe Yong Hai, kip, saté, Babi Pangang, Pisang Goreng, kool, boontjes, spiegelei, Atjar, Taugé, cocos, pinda's, kroepoek en rijst.</p>
+        <span class="price-tag">€ 38,00</span>
+      </div>
+
+      <div class="rijst-card">
+        <span class="letter">C</span>
+        <h4>Chinese Rijsttafel</h4>
+        <p class="sub">1 persoon</p>
+        <p class="desc">Babi Pangang, Foe Yong Hai, Kip champignons, saté, Atjar, kroepoek en rijst.</p>
+        <span class="price-tag">€ 17,75</span>
+      </div>
+
+      <div class="rijst-card">
+        <span class="letter">D</span>
+        <h4>Chinese Rijsttafel</h4>
+        <p class="sub">2 personen</p>
+        <p class="desc">Babi Pangang, Tjap Tjoy, Foe Yong Hai, kip champignons, Koe Loe Yuk, 4 stokjes saté, Atjar, kroepoek en rijst.</p>
+        <span class="price-tag">€ 40,00</span>
+      </div>
+
+      <div class="rijst-card">
+        <span class="letter">E</span>
+        <h4>Rijsttafel Mix</h4>
+        <p class="sub">4 personen</p>
+        <p class="desc">Babi Pangang, Tjap Tjoy, Foe Yong Hai, kip champignons, Koe Loe Yuk, 4 stokjes saté, Atjar, kroepoek, spiegelei en rijst.</p>
+        <span class="price-tag">€ 62,00</span>
+      </div>
+
+      <div class="rijst-card">
+        <span class="letter">F</span>
+        <h4>Chinese Rijsttafel</h4>
+        <p class="sub">4 personen</p>
+        <p class="desc">Babi Pangang, Foe Yong Hai, kip champignons, Koe Loe Yuk, Tja Tjoy, Foe Yong Hai, Koe Loe Yuk, saté, gegrild varkensvlees, kroepoek en rijst.</p>
+        <span class="price-tag">€ 82,00</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT / HOURS -->
+<section id="visit" class="visit">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow-2">Bezoek ons</span>
+      <h2>Openingstijden &amp; Locatie</h2>
+      <div class="divider zh">時間</div>
+    </div>
+
+    <div class="visit-grid">
+      <div class="hours-card">
+        <h3>Openingstijden</h3>
+        <ul class="hours-list">
+          <li><span class="day">Maandag</span><span class="time closed">Gesloten</span></li>
+          <li><span class="day">Dinsdag</span><span class="time">11.30 – 22.00</span></li>
+          <li><span class="day">Woensdag</span><span class="time">11.30 – 22.00</span></li>
+          <li><span class="day">Donderdag</span><span class="time">11.30 – 22.00</span></li>
+          <li><span class="day">Vrijdag</span><span class="time">11.30 – 22.00</span></li>
+          <li><span class="day">Zaterdag</span><span class="time">11.30 – 22.00</span></li>
+          <li><span class="day">Zondag</span><span class="time">11.30 – 22.00</span></li>
+          <li><span class="day">Feestdagen</span><span class="time">11.30 – 22.00</span></li>
+        </ul>
+      </div>
+
+      <div class="visit-info">
+        <p>
+          <strong>Adres</strong>
+          Maanstraat 157<br>
+          7521 EE Enschede<br>
+          Winkelcentrum Twekkelerveld
+        </p>
+        <p>
+          <strong>Telefoon</strong>
+          <a href="tel:+31534350909" style="color:#fff">053 - 43 50 909</a>
+        </p>
+        <p>
+          <strong>Goed om te weten</strong>
+          • Vraag naar onze catering voor feesten, partijen en verjaardagen<br>
+          • Ook cashloze betaling verkrijgbaar<br>
+          • U kunt ook telefonisch bestellen<br>
+          • Wij horen het graag als u informatie wilt over allergenen<br>
+          • Er wordt geen toeslag berekend voor sup-artikelen
+        </p>
+        <p style="font-size:.85rem;color:#cdb98c;font-style:italic">
+          Geen reserveringen — alleen afhalen. Prijzen zijn inclusief BTW.
+        </p>
+
+        <div class="visit-actions">
+          <a href="tel:+31534350909" class="btn btn-primary">📞 Bel direct</a>
+          <a href="https://maps.google.com/?q=Maanstraat+157+Enschede" target="_blank" rel="noopener" class="btn btn-ghost">🗺 Routebeschrijving</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="reviews">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow-2">Wat onze klanten zeggen</span>
+      <h2>Reviews</h2>
+      <div class="divider zh">評</div>
+    </div>
+
+    <div class="reviews-summary">
+      <div class="score">4,6</div>
+      <div class="stars-big">★ ★ ★ ★ ★</div>
+      <div class="count">Gebaseerd op 433 Google reviews</div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★ ★ ★ ★ ★</div>
+        <p class="review-text">Sinds jaar en dag één van de beste afhaal Chinese restaurants van Enschede. Komen er al zolang ik mij kan herinneren en het is altijd goed.</p>
+        <div class="review-author"><strong>Rob D.</strong>Local Guide · 520 reviews</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★ ★ ★ ★ ★</div>
+        <p class="review-text">Leuke bediening, vers bereid, leuke menukaart. Uitstekende plek om eten af te halen en thuis of elders te nuttigen. Aanrader!</p>
+        <div class="review-author"><strong>Bas Oude Luttikhuis</strong>Local Guide · 68 reviews</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★ ★ ★ ★ ★</div>
+        <p class="review-text">Het eten is heerlijk, de telefoniste/medewerkster is geweldig behulpzaam en supervriendelijk. Je kunt er binnen eten maar afhalen is veel beter.</p>
+        <div class="review-author"><strong>Mieke Garcia</strong>Local Guide · 19 reviews</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★ ★ ★ ★ ★</div>
+        <p class="review-text">Best take-away in Enschede! We've been coming to Jumbo for years and it never disappoints. Food is freshly made, tastes delicious and the owners are super friendly.</p>
+        <div class="review-author"><strong>Kelly Haynes</strong>Local Guide · 43 reviews</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★ ★ ★ ★ ★</div>
+        <p class="review-text">Wat brengt Jumbo toch telkens mooie herinneringen van mijn studententijd. Super vriendelijke service en heerlijk eten. Een aanrader is de moksie metie met Surinaamse nasi.</p>
+        <div class="review-author"><strong>Sharelly Regina</strong>Local Guide · 59 reviews</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★ ★ ★ ★ ★</div>
+        <p class="review-text">Very delicious food. I love it — especially the fried rice noodles!</p>
+        <div class="review-author"><strong>Chen Tung</strong>8 reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand zh">珍寶 · Jumbo</div>
+  <div class="foot-sub">Chinees · Indisch · Surinaams</div>
+  <div class="foot-info">
+    <span>Maanstraat 157, 7521 EE Enschede</span>
+    <a href="tel:+31534350909">053 - 43 50 909</a>
+    <span>Di t/m zo · 11.30 – 22.00</span>
+  </div>
+  <div class="foot-bottom">
+    © Afhaalcentrum Jumbo · Winkelcentrum Twekkelerveld · Prijzen inclusief BTW
+  </div>
+</footer>
+
+</body>
+</html>
